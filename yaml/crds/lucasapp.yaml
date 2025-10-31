@@ -1,0 +1,58 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: lucasapps.bolhoso.github.io
+spec:
+  group: bolhoso.github.io
+  names:
+    kind: LucasApp
+    plural: lucasapps
+    singular: lucasapp
+  scope: Namespaced
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          apiVersion:
+            type: string
+          kind:
+            description: 'Lucas test operator'
+            type: string
+          metadata:
+            type: object
+            #
+            # These are my CRD properties
+          spec:
+            type: object
+            properties:
+              image:
+                type: string
+              volumes:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    volume-name:
+                      type: string
+                    path:
+                      type: string
+              ports:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    internal:
+                      type: integer
+                      format: int64
+                    external:
+                      type: integer
+                      format: int64
+              envFrom:
+                type: string
+

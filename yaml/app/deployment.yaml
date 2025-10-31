@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lucasapp-operator
+  namespace: lucasapp-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lucasapp-operator
+  template:
+    metadata:
+      labels:
+        app: lucasapp-operator
+    spec:
+      containers:
+        - name: controller
+          image: bolhoso/lucasapp-operator:dev

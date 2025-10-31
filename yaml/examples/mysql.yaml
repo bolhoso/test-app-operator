@@ -1,0 +1,52 @@
+apiVersion: bolhoso.github.io/v1
+kind: LucasApp
+metadata:
+  name: mysql
+spec:
+  image: mysql:9.0
+  ports:
+  - internal: 3306
+    external: 3306
+
+  volumes:
+  - volume-name: /data/
+
+  envFrom: mysql-secrets
+---
+apiVersion: bolhoso.github.io/v1
+kind: LucasApp
+metadata:
+  name: wordpress
+spec:
+  image: wordpress:latest
+  ports:
+  - internal: 80
+    external: 30080 # this is the NodePort we want to expose our Application to
+
+  volumes:
+  - volume-name: wordpress-persistent-storage
+
+  envFrom: wordpress-secrets
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: wordpress-secrets
+type: Opaque
+data:
+  WORDPRESS_DB_HOST: YXBwbGljYXRpb24tbXlzcWwuY3JhbmUtb3A=
+  WORDPRESS_DB_USER: d3BkYg==
+  WORDPRESS_DB_PASSWORD: cGFzc3dvcmQ=
+  WORDPRESS_DB_NAME: d3BkYg==
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysql-secrets
+type: Opaque
+data:
+  MYSQL_ROOT_PASSWORD: cm9vdHBhc3M=
+  MYSQL_DATABASE: d3BkYg==
+  MYSQL_USER: d3BkYg==
+  MYSQL_PASSWORD: cGFzc3dvcmQ=
